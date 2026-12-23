@@ -1,0 +1,9 @@
+gaploom.db
+evidence/
+__pycache__/
+.env
+
+.venv/
+models/
+vendor/
+*.zip

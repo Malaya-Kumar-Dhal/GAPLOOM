@@ -1,0 +1,115 @@
+{
+  "fictional_readable_gauge.png": {
+    "quality": {
+      "status": "readable",
+      "score": 1394.8,
+      "reason": "Laplacian variance; threshold is a heuristic, confirm visually"
+    },
+    "quality_expected": "readable",
+    "quality_pass": true,
+    "ocr": "PX-17 4.0 bar FICTIONAL DEMO GAUGE",
+    "ocr_status": "extracted",
+    "latency_ms": 669.3
+  },
+  "fictional_blurred_gauge.png": {
+    "quality": {
+      "status": "blurred",
+      "score": 0.8,
+      "reason": "Laplacian variance; threshold is a heuristic, confirm visually"
+    },
+    "quality_expected": "blurred",
+    "quality_pass": true,
+    "ocr": "",
+    "ocr_status": "extracted",
+    "latency_ms": 366.0
+  },
+  "readable_fields": {
+    "expected": [
+      "PX-17",
+      "4.0"
+    ],
+    "found": [
+      "PX-17",
+      "4.0"
+    ]
+  },
+  "pdf_text": {
+    "status": "extracted",
+    "engine": "pypdf",
+    "text": "Asset PX-17\nPressure 4.0"
+  },
+  "synthetic_english_speech.wav": {
+    "reference": "Pump P X seventeen pressure four point zero bar",
+    "result": {
+      "status": "transcribed",
+      "engine": "faster-whisper small int8 CPU",
+      "language": "en",
+      "language_probability": 0.991,
+      "text": "pump PX17 pressure 4.0 bar",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "text": "pump PX17 pressure 4.0 bar",
+          "avg_logprob": -0.487,
+          "no_speech_prob": 0.01
+        }
+      ],
+      "confirmed": false,
+      "warning": "Model output may be wrong, especially for noise and code mixing. Confirm against the original audio."
+    },
+    "wer": 0.667,
+    "latency_ms": 20408.4
+  },
+  "synthetic_noise_only.wav": {
+    "expected": "no_speech_detected",
+    "result": "no_speech_detected",
+    "pass": true
+  },
+  "cv_000801.mp3": {
+    "reference": "अब रामपुर में अखिलेश बांटेंगे लैपटॉप का 'लॉलीपॉप'",
+    "result": {
+      "status": "transcribed",
+      "engine": "faster-whisper small int8 CPU",
+      "language": "hi",
+      "language_probability": 0.73,
+      "text": "अब राम पूर में अखिलेश बाटेंगे लाप्टाप का लोली पाप",
+      "segments": [
+        {
+          "start": 0.4,
+          "end": 6.04,
+          "text": "अब राम पूर में अखिलेश बाटेंगे लाप्टाप का लोली पाप",
+          "avg_logprob": -0.384,
+          "no_speech_prob": 0.03
+        }
+      ],
+      "confirmed": false,
+      "warning": "Model output may be wrong, especially for noise and code mixing. Confirm against the original audio."
+    },
+    "wer": 0.211,
+    "latency_ms": 16749.9
+  },
+  "cv_000802.mp3": {
+    "reference": "Flipkart: बंपर ऑफर्स के साथ बिक रहा है Lenovo का ये शानदार स्मार्टफोन",
+    "result": {
+      "status": "transcribed",
+      "engine": "faster-whisper small int8 CPU",
+      "language": "hi",
+      "language_probability": 0.759,
+      "text": "प्लिप काट बंबर अफर के साथ बिख रहा है लेनावो का ये स्यान्दार समाथफों",
+      "segments": [
+        {
+          "start": 0.24,
+          "end": 6.76,
+          "text": "प्लिप काट बंबर अफर के साथ बिख रहा है लेनावो का ये स्यान्दार समाथफों",
+          "avg_logprob": -0.444,
+          "no_speech_prob": 0.289
+        }
+      ],
+      "confirmed": false,
+      "warning": "Model output may be wrong, especially for noise and code mixing. Confirm against the original audio."
+    },
+    "wer": 0.826,
+    "latency_ms": 19032.7
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "dataset": "Synthetic deterministic fixtures; no speech or vision accuracy measured",
+  "cases": [
+    {
+      "case": "empty",
+      "passed": true,
+      "debt": 100,
+      "expected_debt": 100,
+      "contradiction": false,
+      "expected_contradiction": false,
+      "active_next": "asset",
+      "expected_next": "asset",
+      "sequential_next": "asset",
+      "snapshot_latency_ms": 0.213
+    },
+    {
+      "case": "one covered",
+      "passed": true,
+      "debt": 80,
+      "expected_debt": 80,
+      "contradiction": false,
+      "expected_contradiction": false,
+      "active_next": "leak",
+      "expected_next": "leak",
+      "sequential_next": "pressure",
+      "snapshot_latency_ms": 0.089
+    },
+    {
+      "case": "contradictory pressure",
+      "passed": true,
+      "debt": 100,
+      "expected_debt": 100,
+      "contradiction": true,
+      "expected_contradiction": true,
+      "active_next": "leak",
+      "expected_next": "leak",
+      "sequential_next": "asset",
+      "snapshot_latency_ms": 0.076
+    },
+    {
+      "case": "complete",
+      "passed": true,
+      "debt": 0,
+      "expected_debt": 0,
+      "contradiction": false,
+      "expected_contradiction": false,
+      "active_next": null,
+      "expected_next": null,
+      "sequential_next": null,
+      "snapshot_latency_ms": 0.064
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

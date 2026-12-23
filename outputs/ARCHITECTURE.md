@@ -1,0 +1,11 @@
+# Architecture
+
+GAPLOOM is a local Python HTTP service, SQLite store, and browser interface. `app.py` owns validated API routes, persistence, state, graph construction, coverage, debt, and recommendations. `intelligence.py` isolates local file processing and PDF writing. `index.html` and `enhancements.js` provide mobile and desktop interaction.
+
+Evidence is immutable original content stored under an opaque ID. The database stores SHA-256, task ID, status, timestamp, and extraction result. A correction creates a new observation and marks the old one inactive, preserving history and a SUPERSEDES graph edge. All observations remain available for audit.
+
+For each weighted requirement, coverage needs a confirmed observation linked to usable evidence, with one consistent active value that passes any configured numeric range. Debt is the uncovered weight divided by total weight. Contradictions reopen the obligation once; they do not add an extra debt penalty. Requirements can share an action ID; recommendations rank grouped unresolved weight divided by estimated effort with a conflict discount. Evidence uploads store the top recommendation and debt before collection; later observations or status changes update the after-debt value. This is an association with the evidence item, not a causal estimate. `evaluation.py` compares recommendation order with the task pack's sequential requirement order.
+
+Uploaded files remain unverified. Tesseract OCR extracts text and source boxes locally with English, Hindi, and Odia language data. Pillow estimates blur from Laplacian variance; pypdf extracts PDF text. Faster-whisper small runs CPU transcription locally with VAD and returns unconfirmed segments and language detection. None produces verified observations automatically. Browser speech APIs can also dictate and speak instructions when supported; the worker confirms the resulting transcript. The browser may implement recognition through its vendor's service, so it should be used only for nonprivate demo data unless the deployment's provider behavior is approved.
+
+The service binds to localhost by default. It has no account system and is not suitable for public exposure without authentication, TLS, authorization, upload scanning, CSRF protection, and a production deployment review.

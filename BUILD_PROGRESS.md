@@ -1,0 +1,7 @@
+# Build progress
+
+Completed: local HTTP service, SQLite persistence, evidence upload with hash and duplicate detection, browser microphone recording, camera picker, browser-dependent speech input and synthesis, manual observations and correction history, requirement coverage and weighted debt, contradiction detection, grouped evidence-action ranking and linked before/after debt, audit log, automatic contradiction and keyword professional-conclusion escalation, task reopening, JSON/PDF dossiers, responsive browser workspace, spatial evidence graph, browser task-pack import, optional OCR/PDF text/blur adapters, deterministic evaluation and baseline ordering comparison, labeled synthetic demo assets.
+
+Verified: Python syntax compilation, inline and external JavaScript syntax checks, database initialization, 8 unit/in-process API tests including live OCR/PDF/blur/Whisper providers, 4 deterministic evaluation cases, two labeled human Hindi clips, synthetic speech/noise fixtures, and an extracted-ZIP test run. Both in-app and native Chrome browser attempts timed out on localhost; the sandbox rejects loopback clients. The deliverable bundles the Python runtime libraries, local Whisper small model, OCR language data, and evaluation fixtures.
+
+Remaining: improve code-mixed speech accuracy (measured WER 0.826 on one clip), test Odia speech, broad real-image evaluation, browser end-to-end testing, advanced graph filtering, general calculation rules, production authentication/security controls. See `outputs/REQUIREMENTS_MATRIX.md` for the acceptance comparison.
