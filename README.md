@@ -1,34 +1,217 @@
 # GAPLOOM
+### The Intelligence of What's Missing
 
-Local evidence workspace for a **fictional** pump station inspection task. This is a functional prototype, not an official EY task pack or a safety certification system.
+**AI-assisted evidence intelligence, gap detection and inspection decision support.**
 
-## Run on Windows
+## Overview
 
-Requires Python 3.12. From this directory:
+GAPLOOM is an intelligent evidence management platform designed to identify missing information, detect contradictory observations and recommend high-impact evidence collection actions.
+
+Unlike traditional inspection systems that focus on collected information, GAPLOOM focuses on what is missing, uncertain or inconsistent.
+
+## Key Features
+
+- **Evidence Gap Detection** — Identifies missing evidence and incomplete inspection requirements.
+- **Evidence Debt Scoring** — Quantifies unresolved information using weighted requirements.
+- **Gap Navigator** — Prioritizes evidence collection based on potential coverage improvement.
+- **Intelligent OCR** — Extracts text from images using Tesseract.
+- **AI Speech Recognition** — Transcribes audio evidence using Faster-Whisper.
+- **Multilingual Support** — Supports English, Hindi and Odia OCR.
+- **Image Quality Assessment** — Detects blurry evidence using image processing.
+- **Contradiction Detection** — Identifies conflicting observations and escalates inconsistencies.
+- **Evidence Knowledge Graph** — Visualizes relationships between requirements, observations and evidence.
+- **Automated Dossiers** — Generates PDF and JSON inspection reports.
+- **Audit Trail** — Tracks evidence submissions, corrections and review decisions.
+- **Task Pack Integration** — Supports configurable inspection requirements through REST APIs.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python 3.12, REST API, ThreadingHTTPServer |
+| Database | SQLite |
+| Artificial Intelligence | Faster-Whisper, Whisper Small |
+| OCR | Tesseract OCR |
+| Image Processing | Pillow |
+| Document Processing | PyPDF |
+| Audio Processing | PyAV |
+| Decision Intelligence | Weighted scoring, heuristic optimization |
+| Deployment | GitHub, Render |
+
+## System Architecture
+
+```text
+Evidence Collection
+        |
+        v
+Multimodal Processing
+  |-- Image Analysis
+  |-- OCR
+  |-- Speech Recognition
+  |-- PDF Extraction
+        |
+        v
+Evidence Intelligence Engine
+  |-- Gap Detection
+  |-- Contradiction Detection
+  |-- Evidence Debt Scoring
+        |
+        v
+Gap Navigator
+        |
+        v
+Human Verification and Review
+        |
+        v
+Knowledge Graph and Reports
+```
+
+## Evidence Debt
+
+GAPLOOM calculates evidence debt using weighted unresolved requirements.
+
+```text
+Evidence Debt (%) =
+(Uncovered Requirement Weight / Total Requirement Weight) × 100
+```
+
+Higher evidence debt indicates a greater amount of unresolved inspection information.
+
+## Project Structure
+
+```text
+GAPLOOM/
+├── app.py
+├── intelligence.py
+├── speech.py
+├── index.html
+├── enhancements.js
+├── graph.js
+├── evaluation.py
+├── evaluation_media.py
+├── create_demo_assets.py
+├── test_core.py
+├── test_http.py
+├── demo_assets/
+├── evaluation_assets/
+├── tessdata/
+├── requirements-optional.txt
+├── Procfile
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## Local Installation
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Malaya-Kumar-Dhal/GAPLOOM.git
+cd GAPLOOM
+```
+
+### Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### Activate the environment on Windows
 
 ```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Install optional AI dependencies
+
+```bash
+pip install -r requirements-optional.txt
+```
+
+Local OCR and speech recognition may also require compatible Tesseract binaries and Whisper model files.
+
+### Start the application
+
+```bash
 python app.py
 ```
 
-Open http://127.0.0.1:8765. Data persists in `gaploom.db`; uploaded originals persist in `evidence/`.
+Open:
 
-## Demonstration
+```text
+http://127.0.0.1:8765
+```
 
-Create an inspection. Use clearly labeled fictional fixtures in `demo_assets/` or upload your own image, audio note, PDF, or text file. Mark its readability, then enter a confirmed observation linked to it. Enter a second conflicting value for the same requirement to see contradiction detection and automatic escalation. Correct the value through observation history. The Gap Navigator ranks open requirements by configured weight. Download JSON and PDF dossiers.
+## API Endpoints
 
-## Architecture and scoring
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Application health |
+| GET | /api/packs | Available task packs |
+| POST | /api/packs | Import task pack |
+| GET | /api/tasks | Retrieve inspections |
+| POST | /api/tasks | Create inspection |
+| GET | /api/tasks/{id} | Inspection details |
+| POST | /api/tasks/{id}/evidence | Upload evidence |
+| POST | /api/tasks/{id}/observations | Record observation |
+| POST | /api/tasks/{id}/review | Escalate for review |
+| GET | /api/tasks/{id}/dossier | Retrieve inspection dossier |
 
-Python standard-library HTTP service + SQLite + browser UI. Each requirement is covered only when it has a confirmed observation linked to usable evidence, no conflicting active values, and valid configured numeric bounds. Evidence debt is the sum of weights of uncovered requirements divided by total weight. Requirements may share an `action_id`; recommendations group their unresolved weight, divide by configured effort and apply a conflict discount. Estimated benefit is the grouped uncovered weight's fraction of total weight. This is a transparent heuristic, not a learned optimization model. The graph is built from persisted tasks, requirements, evidence, and observations.
+## Deployment
 
-## API
+GAPLOOM can be configured as a Python Web Service on Render.
 
-`GET /api/health`, `GET /api/packs`, `POST /api/packs`, `GET /api/tasks`, `POST /api/tasks`, `GET /api/tasks/{id}`, `POST /api/tasks/{id}/evidence`, `POST /api/tasks/{id}/evidence/{id}/status`, `POST /api/tasks/{id}/observations`, `POST /api/tasks/{id}/review`, `GET /api/tasks/{id}/dossier`.
+```text
+Build Command: pip install -r requirements-optional.txt
+Start Command: python app.py
+```
 
-Evidence upload is raw bytes with `X-Filename` and `X-Evidence-Kind` headers, limited to 8 MB. JSON POST endpoints use `Content-Type: application/json`.
+Environment variables:
+
+```text
+GAPLOOM_HOST=0.0.0.0
+PYTHON_VERSION=3.12.10
+```
+
+Cloud availability of local AI models and OCR depends on runtime configuration and resource limits.
+
+## Potential Applications
+
+- Industrial inspections
+- Infrastructure maintenance
+- Compliance auditing
+- Equipment verification
+- Field operations
+- Quality assurance
+- Evidence-based risk assessment
 
 ## Limitations
 
-This build records microphone audio and transcribes uploaded audio locally with faster-whisper small on CPU. Browser speech recognition and text to speech are also available where supported. The measured code-mixed Hindi clip had high error; every transcript requires worker confirmation. Local Tesseract with bundled English, Hindi, and Odia data supplies OCR word boxes; Pillow scores blur; pypdf extracts PDF text. OCR outputs remain unverified until a worker links and confirms an observation. PDF and JSON dossiers are generated. The graph UI displays real nodes with pan and zoom but lacks advanced filtering. There is no authentication; bind only to localhost. The dossiers are review preparation, not a professional conclusion.
+- GAPLOOM is a functional prototype using fictional inspection data.
+- AI-generated observations require human verification.
+- Evidence prioritization uses transparent heuristics rather than a trained optimization model.
+- Cloud deployments may have limited AI processing capabilities.
+- Authentication and persistent cloud storage are not currently implemented.
+- The system does not provide professional safety certification.
 
-To integrate an official task pack, POST JSON to `/api/packs` with a name and 1–50 requirements, each containing a unique lowercase `id`, `label`, positive `weight` up to 10, and optional `hint`. Create a task with the returned `pack_id`. No official material is bundled. Task-pack import currently uses the API; the browser UI does not expose the importer.
+## Future Scope
 
+- Autonomous evidence collection agents
+- Advanced multimodal AI integration
+- Role-based access control
+- Persistent cloud storage
+- Enterprise inspection workflows
+- Offline-first mobile application
+- Predictive risk intelligence
+
+## Developer
+
+**Malaya Kumar Dhal**
+
+GitHub: [Malaya-Kumar-Dhal](https://github.com/Malaya-Kumar-Dhal)
+
+---
+
+**GAPLOOM — Intelligence begins with understanding what is missing.**
